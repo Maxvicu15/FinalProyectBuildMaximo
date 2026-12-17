@@ -1,0 +1,47 @@
+Table Users{
+user_id integer [pk, increment]
+username varchar(50) [not null]
+email varchar(100) [not null, unique]
+created_at datetime
+}
+
+Table Manufacturers{
+manufacturer_id integer [pk, increment]
+manufacturer_name varchar(60) [not null]
+}
+
+Table Categories{
+category_id integer [pk, increment]
+category_name varchar(50) [not null, unique]
+}
+
+Table Components{
+component_id integer [pk, increment]
+component_name varchar(100) [not null]
+manufacturer_id integer [not null, ref: > Manufacturers.manufacturer_id]
+category_id integer [not null, ref: > Categories.category_id]
+price decimal(10,2) [not null]
+stock_quantity integer [not null]
+}
+
+Table Builds{
+build_id integer [pk, increment]
+user_id integer [not null, ref: > Users.user_id]
+build_name varchar(100) [not null]
+created_at datetime
+}
+
+Table Build_Components{
+build_id integer [not null, ref: > Builds.build_id]
+component_id integer [not null, ref: > Components.component_id]
+quantity integer [not null]
+
+}
+
+Table Build_Reviews{
+review_id integer [pk, increment]
+user_id integer [not null, ref: > Users.user_id]
+build_id integer [not null, ref: > Builds.build_id]
+rating integer [not null]
+comment varchar(255)
+}
